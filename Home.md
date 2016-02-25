@@ -28,7 +28,12 @@ There is only one object in OINKS, oinks.OrbitalSystem, which sets up some initi
 
 The parameters for initializing oinks.OrbitalSystem are
 
-* **Nparticles**: The number of particles in this integration.  This argument is optional only if `init_state` is specified below.
-* **M**: The mass of the central body, currently unitless.  _Default: 1_
+* **Nparticles**, _int_: The number of particles in this integration.  This argument is optional only if `init_state` is specified below.
+* **M**, _float_: The mass of the central body, currently unitless.  _Default: 1_
 * **a**: The spin of the central body.  Can be a constant between 0 and 1 (non-inclusive) or a function of time. _Default: 0_
-* **dt**: The time step to be used in the integration _Default: 0.01_
+* **dt**, _float_: The time step to be used in the integration _Default: 0.01_
+* **interaction**, _string_:  The particle-particle interaction.  Can be None, ClassicalNBody.  GRNBody is in progress.  _Default: ClassicalNBody_
+* **collisions**, _bool_: Should the particles collide?  Can be True or False.  If the interaction is None, it's an elastic collision, otherwise inelastic.
+* **masses**, _arr_: A numpy array of shape (Nparticles) giving the mass for each particle.  If not specified, each particle is given a mass of 0.001.  Currently particle mass is not scaled whatsoever to central body mass.
+* **init_state**, _arr_:  A numpy array of shape (Nparticles,2,2) giving the phase space for each particle.  The array looks like this:  `[[[x1,y1],[vx1,vy1]],[[x2,y2],[vx2,vy2]]]`.  If this is specified, Nparticles is inferred from its length.  If this is not specified, the particles are given a random location and velocity according to the process given below.
+* **save_dir**, _string_: Where should the data be saved?  _Default: current directory_
