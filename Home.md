@@ -15,7 +15,7 @@ FFmpeg is a command-line tool which can be downloaded at [https://www.ffmpeg.org
 
 Additionally, OINKS requires the external files (included here in the oinks directory) numpy128.py and ThesisTools.py.
 
-## Simple Example
+## oinks.OrbitalSystem
 For the sake of this documentation, I assume the following preamble for any Python code:
 
     import nbody_kerr as oinks
