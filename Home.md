@@ -1,0 +1,34 @@
+This is the documentation for "nbody_kerr.py", otherwise known as the Orbit Integrator for Numerical Kerr Solutions (OINKS).
+
+Here I run through a simple use case and a brief overview of my methods.
+
+## Prerequisites
+OINKS relies on the following non-default packages and programs:
+* NumPy
+* MatPlotLib
+* AstroPy
+* FFmpeg
+
+The first two are standard in any scientific Python installation, while the AstroPy is readily gotten with a `pip install 'astropy'`
+
+FFmpeg is a command-line tool which can be downloaded at [https://www.ffmpeg.org/](https://www.ffmpeg.org/)
+
+Additionally, OINKS requires the external files (included here in the oinks directory) numpy128.py and ThesisTools.py.
+
+## Simple Example
+For the sake of this documentation, I assume the following preamble for any Python code:
+
+    import nbody_kerr as oinks
+    import numpy as np
+    import matplotlib.pyplot as plt
+    from astropy.io import fits
+    import ThesisTools as tt
+
+There is only one object in OINKS, oinks.OrbitalSystem, which sets up some initial conditions, and then includes methods for updating the state vector, writing the output to disk, and plotting the result.
+
+The parameters for initializing oinks.OrbitalSystem are
+
+* **Nparticles**: The number of particles in this integration.  This argument is optional only if `init_state` is specified below.
+* **M**: The mass of the central body, currently unitless.  _Default: 1_
+* **a**: The spin of the central body.  Can be a constant between 0 and 1 (non-inclusive) or a function of time. _Default: 0_
+* **dt**: The time step to be used in the integration _Default: 0.01_
