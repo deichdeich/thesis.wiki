@@ -59,7 +59,7 @@ So, I could have just gone with CSV output, which NumPy does nicely already, but
 
 **Plot Output**
 
-OINKS currently only outputs plots of position space for each time step, and then combines these to make a movie.  Alongside the `data` directory, a directory called `movie` is made.  Within this is a directory called `frames` where the individual frames are stored.  These are then combined into an MP4 movie which is saved in `movie`.
+OINKS currently only outputs plots of position space for each time step, and then combines these to make a movie.  Alongside the `data` directory, a directory called `movie` is made.  Within this is a directory called `frames` where the individual frames are stored in PNG format.  These are then combined into an MP4 movie which is saved in `movie`.
 
 ### Small Example
 
