@@ -50,6 +50,7 @@ Data is written to disk at every thousandth timestep, a number I arrived at as w
 
 
 The output format is FITS, a decision which I think I should defend.  There are a few main reasons I decided to go with FITS:
+
 1. It has a built-in structure for metadata.  This is super helpful for storing constants of the integration in the output file for later referencing.
 2. There is a pre-built infrastructure for reading and writing FITS which works seamlessly with NumPy arrays in AstroPy.  AstroPy's FITS I/O is really robust and easy to use.
 3. I have a lot of experience with FITS from astronomical data analysis.
