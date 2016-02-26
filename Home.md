@@ -26,6 +26,7 @@ For the sake of this documentation, I assume the following preamble for any Pyth
 
 There is only one object in OINKS, oinks.OrbitalSystem, which sets up some initial conditions, and then includes methods for updating the state vector, writing the output to disk, and plotting the result.
 
+### Initializing
 The parameters for initializing oinks.OrbitalSystem are
 
 * **Nparticles**, _int_: The number of particles in this integration.  This argument is optional only if `init_state` is specified below.
