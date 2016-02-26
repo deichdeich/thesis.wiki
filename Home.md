@@ -40,7 +40,7 @@ The parameters for initializing oinks.OrbitalSystem are
 * **save_dir**, _string_: Where should the data be saved?  _Default: current directory_
 
 ### Output
-For outputting integration data and plots, oinks.OrbitalSystem creates a few directories.  In the location specified in the "save_dir" parameter, it creates a directory "nbody_<particle_number>_<iteration>" where <particle_number> is the initially specified number of particles and <iteration> is an integer determined from how many other folders already exist with the name "nbody_<particle_number>".
+For outputting integration data and plots, oinks.OrbitalSystem creates a few directories.  In the location specified in the `"save_dir"` parameter, it creates a directory `"nbody_<particle_number>_<iteration>"` where `<particle_number>` is the initially specified number of particles and `<iteration>` is an integer determined from how many other folders already exist with the name `"nbody_<particle_number>"`.
 
 In this directory the code creates a directory called "data" into which all the data is stored.
 
