@@ -56,3 +56,7 @@ The output format is FITS, a decision which I think I should defend.  There are 
 3. I have a lot of experience with FITS from astronomical data analysis.
 
 So, I could have just gone with CSV output, which NumPy does nicely already, but then how do I store the metadata?  In a header to the CSV?  Alright, but then I need to write extra code to handle that, and reading it in isn't as seamless.  Or, I could do it as an external file, but that seems like an awful waste when I can just plop it into a primary header, and be sure that the metadata is always attached to the data.
+
+**Plot Output**
+
+OINKS currently only outputs plots of position space for each time step, and then combines these to make a movie.  Alongside the `data` directory, a directory called `movie` is made.  Within this is a directory called `frames` where the individual frames are stored.  These are then combined into an MP4 movie which is saved in `movie`.
