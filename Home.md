@@ -60,3 +60,17 @@ So, I could have just gone with CSV output, which NumPy does nicely already, but
 **Plot Output**
 
 OINKS currently only outputs plots of position space for each time step, and then combines these to make a movie.  Alongside the `data` directory, a directory called `movie` is made.  Within this is a directory called `frames` where the individual frames are stored.  These are then combined into an MP4 movie which is saved in `movie`.
+
+### Small Example
+
+Here's how to do an integration of 1000 particles around a static central body with random initial conditions for 2000 timesteps and then make a movie of the output.
+
+    sim1 = oinks.OrbitalSystem(1000,M = 1)
+    sim1.TimeEvolve(2000,comments="This is an example")
+    sim1.movie()
+
+Now, let's compare the output of `sim1` to an integration of the same initial conditions, but where we turn off the particle-particle interactions:
+
+    sim1_init_state = sim1.init_state
+    sim2 = oinks.OrbitalSystem(M = 1, init_state = sim1_init_state)
+    sim2.movie()
