@@ -72,5 +72,5 @@ Here's how to do an integration of 1000 particles around a static central body w
 Now, let's compare the output of `sim1` to an integration of the same initial conditions, but where we turn off the particle-particle interactions:
 
     sim1_init_state = sim1.init_state
-    sim2 = oinks.OrbitalSystem(M = 1, init_state = sim1_init_state)
+    sim2 = oinks.OrbitalSystem(M = 1, init_state = sim1_init_state, interaction = None)
     sim2.movie()
