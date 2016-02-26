@@ -40,11 +40,16 @@ The parameters for initializing oinks.OrbitalSystem are
 * **save_dir**, _string_: Where should the data be saved?  _Default: current directory_
 
 ### Output
-For outputting integration data and plots, oinks.OrbitalSystem creates a few directories.  In the location specified in the `"save_dir"` parameter, it creates a directory `"nbody_<particle_number>_<iteration>"` where `<particle_number>` is the initially specified number of particles and `<iteration>` is an integer determined from how many other folders already exist with the name `"nbody_<particle_number>"`.
+For outputting integration data and plots, oinks.OrbitalSystem creates a few directories.  In the location specified in the `save_dir` parameter, it creates a directory `nbody_<particle_number>_<iteration>` where `<particle_number>` is the initially specified number of particles and `<iteration>` is an integer determined from how many other folders already exist with the name `nbody_<particle_number>`.
 
 In this directory the code creates a directory called "data" into which all the data is stored.
 
 **Data output**
+
 Data is written to disk at every thousandth timestep, a number I arrived at as what my dinky laptop was able to handle at a time.  The output file is named by the last timestep outputted.  (By way of a non-lethal indexing error in the naming code, the last output file is always named one _less_ than the last timestep.  I don't really care enough to fix it.)
 
-The output format is FITS, a decision which I think I should defend.
+
+The output format is FITS, a decision which I think I should defend.  There are a few main reasons I decided to go with FITS:
+1. It has a built-in structure for metadata.  This is super helpful for storing constants of the integration in the output file for later referencing.
+2. There is a pre-built infrastructure for reading and writing FITS which works seamlessly with NumPy arrays in AstroPy.  AstroPy's FITS I/O is really robust and easy to use.
+3. I have a lot of experience with FITS from astronomical data analysis.
