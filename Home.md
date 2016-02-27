@@ -66,7 +66,7 @@ OINKS currently only outputs plots of position space for each time step, and the
 Here's how to do an integration of 1000 particles around a static central body with random initial conditions for 2000 timesteps and then make a movie of the output.
 
     sim1 = oinks.OrbitalSystem(1000, M = 1)
-    sim1.TimeEvolve(2000,comments="This is an example")
+    sim1.TimeEvolve(2000, comments = "This is an example")
     sim1.movie()
 
 Now, let's compare the output of `sim1` to an integration of the same initial conditions, but where we turn off the particle-particle interactions:
