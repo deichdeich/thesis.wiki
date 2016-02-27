@@ -73,4 +73,5 @@ Now, let's compare the output of `sim1` to an integration of the same initial co
 
     sim1_init_state = sim1.init_state
     sim2 = oinks.OrbitalSystem(M = 1, init_state = sim1_init_state, interaction = None)
+    sim2.TimeEvolve(2000,comments="This is a second example")
     sim2.movie()
